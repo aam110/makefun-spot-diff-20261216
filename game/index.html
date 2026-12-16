@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TWIN TILES — Pattern Parade · Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="brand">
+      <div id="logo" aria-hidden="true"><span class="tile t1"></span><span class="tile t2"></span><span class="tile t3"></span><span class="tile t4"></span></div>
+      <div>
+        <h1>TWIN TILES</h1>
+        <p id="subtitle">Pattern Parade · spot the difference</p>
+      </div>
+    </div>
+    <div id="levelBox">
+      <div id="levelName">Level 1 · Kite Meadow Picnic</div>
+      <div id="levelChips" role="group" aria-label="Choose level"></div>
+    </div>
+    <div id="counterPill" title="Differences still hiding">
+      <span id="counterNum">8</span>
+      <span id="counterText">left<br>to find</span>
+    </div>
+    <div id="stats">
+      <div class="pill" id="scorePill">★ <b id="score">0</b></div>
+      <div class="pill" id="mistakePill">✗ mistakes <b id="mistakes">0</b></div>
+      <div class="pill" id="comboPill">combo <b id="combo">×1</b></div>
+    </div>
+    <div id="timerBox">
+      <div id="timerRow"><span>⏱</span><b id="timerText">2:00</b></div>
+      <div id="timerTrack"><div id="timerBar"></div></div>
+      <div id="pips" aria-label="Found progress"></div>
+    </div>
+    <div id="buttons">
+      <button id="hintBtn" type="button">💡 Hint <span id="hintsLeft">3</span></button>
+      <button id="pauseBtn" type="button">⏸ Pause</button>
+      <button id="restartBtn" type="button">↻ Restart</button>
+      <button id="muteBtn" type="button">🔊 Sound</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <figure class="panelWrap" id="wrapL">
+      <figcaption><span class="sideTag">LEFT TILE</span><span class="sideHint">click a difference</span></figcaption>
+      <canvas id="panelL" width="1200" height="920"></canvas>
+    </figure>
+    <div id="seam" aria-hidden="true"><span>=</span><span>?</span><span>=</span></div>
+    <figure class="panelWrap" id="wrapR">
+      <figcaption><span class="sideTag alt">RIGHT TILE</span><span class="sideHint">…or click it here</span></figcaption>
+      <canvas id="panelR" width="1200" height="920"></canvas>
+    </figure>
+    <div id="toast" aria-live="polite"></div>
+    <div id="overlay" class="hidden">
+      <div id="card">
+        <div id="cardStars">★★★</div>
+        <h2 id="cardTitle">Level complete!</h2>
+        <p id="cardBody"></p>
+        <div id="cardStats"></div>
+        <div id="cardBtns">
+          <button id="cardPrimary" type="button">Next level →</button>
+          <button id="cardSecondary" type="button">Replay level</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer">
+    <div id="checklist" aria-label="Differences checklist"></div>
+    <div id="controls">Keys: <b>H</b> hint · <b>R</b> restart · <b>N</b> next · <b>1–4</b> level · <b>P</b>/<b>Esc</b> pause · <b>M</b> mute &nbsp;|&nbsp; find +100 · fast combo bonus · wrong −25 &amp; −5s · hint −50</div>
+  </footer>
+</div>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/scenes.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
